@@ -90,6 +90,12 @@ function createGuestbookWish_(p) {
   } finally {
     lock.releaseLock();
   }
+
+  MailApp.sendEmail({
+    to: [TO, BRIDE_EMAIL].join(","),
+    subject: "Lời chúc mới: " + name,
+    body: "Tên: " + name + "\nLời chúc:\n" + message,
+  });
   return guestbookResult_(p.requestId, { ok: true });
 }
 

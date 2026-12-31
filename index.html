@@ -9,12 +9,32 @@
       content="Thiệp mời lễ thành hôn của Tuấn Anh và Hồng Thư. Trân trọng kính mời bạn đến chung vui."
     />
     <title>Tuấn Anh &amp; Hồng Thư — Thiệp cưới</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anhthu2301.github.io/" />
+    <meta property="og:title" content="Tuấn Anh &amp; Hồng Thư — Thiệp cưới" />
+    <meta
+      property="og:description"
+      content="Thiệp mời lễ thành hôn của Tuấn Anh và Hồng Thư. Trân trọng kính mời bạn đến chung vui."
+    />
+    <meta property="og:image" content="https://anhthu2301.github.io/assets/photos/metadata/og-image-2400.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
+    <meta property="og:image:alt" content="Thiệp cưới Tuấn Anh và Hồng Thư" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tuấn Anh &amp; Hồng Thư — Thiệp cưới" />
+    <meta
+      name="twitter:description"
+      content="Thiệp mời lễ thành hôn của Tuấn Anh và Hồng Thư. Trân trọng kính mời bạn đến chung vui."
+    />
+    <meta name="twitter:image" content="https://anhthu2301.github.io/assets/photos/metadata/og-image-2400.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&family=Dancing+Script:wght@400;500&family=EB+Garamond:wght@400;500;600&family=Lora:wght@400;500;600&family=Playfair+Display:wght@400;500&family=Viaoda+Libre&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&family=Dancing+Script:wght@400;500&family=Lora:wght@400;500;600&family=Viaoda+Libre&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <style>
       :root {
@@ -27,7 +47,6 @@
         --gold: #b58a55;
         --line: rgba(96, 26, 40, 0.2);
         --serif: "Cormorant Garamond", Georgia, serif;
-        --display: "Playfair Display", Georgia, serif;
         --script: "Dancing Script", cursive;
         --sans: "Be Vietnam Pro", Arial, sans-serif;
       }
@@ -69,6 +88,12 @@
         inset: 0;
         overflow: hidden;
         pointer-events: none;
+      }
+
+      .invitation-falling-hearts {
+        position: fixed;
+        z-index: 12;
+        inset: 0;
       }
 
       .landing-heart {
@@ -142,6 +167,29 @@
         55%, 100% { background-position: calc(100% + 48px) 0, 0 0; }
       }
 
+      @keyframes invitation-hover-shine {
+        0% {
+          left: -70%;
+          opacity: 0;
+        }
+        18% {
+          opacity: 0.7;
+        }
+        100% {
+          left: 130%;
+          opacity: 0;
+        }
+      }
+
+      @keyframes invitation-control-flash {
+        0%, 100% {
+          box-shadow: 0 3px 10px rgba(61, 12, 20, 0.18);
+        }
+        32% {
+          box-shadow: 0 0 0 7px rgba(255, 240, 220, 0.16), 0 0 26px rgba(255, 239, 214, 0.68);
+        }
+      }
+
       @keyframes opening-button-flash {
         0%, 100% {
           transform: scale(1);
@@ -150,6 +198,27 @@
         32% {
           transform: scale(1.08);
           box-shadow: 0 0 0 8px rgba(255, 240, 220, 0.16), 0 0 30px rgba(255, 239, 214, 0.72);
+        }
+      }
+
+      @keyframes calendar-heartbeat {
+        0%, 100% {
+          transform: translate(-50%, -50%) scale(0.92) rotate(-3deg);
+          filter: drop-shadow(0 2px 2px rgba(38, 14, 18, 0.24));
+        }
+        12% {
+          transform: translate(-50%, -50%) scale(1.13) rotate(3deg);
+          filter: drop-shadow(0 3px 5px rgba(96, 26, 40, 0.38));
+        }
+        24% {
+          transform: translate(-50%, -50%) scale(0.96) rotate(-2deg);
+        }
+        36% {
+          transform: translate(-50%, -50%) scale(1.08) rotate(2deg);
+          filter: drop-shadow(0 3px 5px rgba(96, 26, 40, 0.32));
+        }
+        52%, 80% {
+          transform: translate(-50%, -50%) scale(0.92) rotate(-3deg);
         }
       }
 
@@ -229,7 +298,7 @@
 
       .cover-countdown {
         display: grid;
-        width: min(100%, 300px);
+        width: min(100%, 330px);
         gap: 5px;
         margin: 0 auto 14px;
         color: var(--wine);
@@ -250,8 +319,8 @@
       .cover-countdown-value {
         color: var(--wine);
         font-family: "Cormorant Garamond", "Times New Roman", serif;
-        font-size: 22px;
-        font-weight: 500;
+        font-size: 26px;
+        font-weight: 700;
         font-variant-numeric: tabular-nums;
         line-height: 1;
       }
@@ -259,8 +328,8 @@
       .cover-countdown-label {
         color: var(--wine);
         font-family: "Cormorant Garamond", "Times New Roman", serif;
-        font-size: 11px;
-        font-weight: 500;
+        font-size: 13px;
+        font-weight: 700;
         letter-spacing: 0.08em;
       }
 
@@ -287,7 +356,7 @@
         margin: 0;
         color: #fff;
         font-family: var(--sans);
-        font-size: 18px;
+        font-size: 22px;
         font-weight: 500;
       }
 
@@ -447,13 +516,10 @@
       }
 
       .music-toggle {
-        position: fixed;
-        z-index: 50;
-        right: calc(20px + env(safe-area-inset-right));
-        bottom: calc(20px + env(safe-area-inset-bottom));
+        position: relative;
         display: grid;
-        width: 52px;
-        height: 52px;
+        width: 46px;
+        height: 46px;
         place-items: center;
         border: 0;
         border-radius: 50%;
@@ -468,9 +534,112 @@
         transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
       }
 
-      .music-toggle:hover {
+      .music-controls {
+        position: fixed;
+        z-index: 50;
+        right: calc(20px + env(safe-area-inset-right));
+        bottom: calc(20px + env(safe-area-inset-bottom));
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .music-volume-controls {
+        display: flex;
+        width: 46px;
+        min-height: 76px;
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+        padding: 4px 0;
+        border: 0;
+        border-radius: 26px;
+        color: #fff8ef;
         background: transparent;
-        box-shadow: none;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(8px) scale(0.96);
+        transform-origin: bottom center;
+        pointer-events: none;
+        transition: opacity 180ms ease, visibility 180ms ease, transform 180ms ease;
+      }
+
+      .music-controls:hover .music-volume-controls,
+      .music-controls.is-volume-open .music-volume-controls {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+      }
+
+      .music-volume-range {
+        width: 28px;
+        height: 76px;
+        margin: 0;
+        appearance: none;
+        -webkit-appearance: none;
+        background: transparent;
+        cursor: pointer;
+        touch-action: none;
+        writing-mode: vertical-lr;
+        direction: rtl;
+      }
+
+      .music-volume-range {
+        --music-volume-progress: 100%;
+      }
+
+      .music-volume-range::-webkit-slider-runnable-track {
+        width: 6px;
+        height: 76px;
+        border: 0;
+        border-radius: 999px;
+        background: linear-gradient(to top, #fff 0 var(--music-volume-progress, 70%), transparent var(--music-volume-progress, 70%) 100%);
+      }
+
+      .music-volume-range::-webkit-slider-thumb {
+        width: 14px;
+        height: 14px;
+        margin-left: -4px;
+        appearance: none;
+        -webkit-appearance: none;
+        border: 1.5px solid #fff;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 1px 5px rgba(0, 0, 0, 0.28);
+      }
+
+      .music-volume-range::-moz-range-track {
+        width: 6px;
+        height: 76px;
+        border: 0;
+        border-radius: 999px;
+        background: linear-gradient(to top, #fff 0 var(--music-volume-progress, 70%), transparent var(--music-volume-progress, 70%) 100%);
+      }
+
+      .music-volume-range::-moz-range-thumb {
+        width: 14px;
+        height: 14px;
+        border: 1.5px solid #fff;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 1px 5px rgba(0, 0, 0, 0.28);
+      }
+
+      @media (max-width: 700px) {
+        .music-volume-controls {
+          display: none;
+        }
+
+        .music-volume-range {
+          display: none;
+        }
+      }
+
+      .music-toggle:hover {
+        background: rgba(255, 255, 255, 0.12);
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.18);
         transform: translateY(-2px);
       }
 
@@ -484,8 +653,8 @@
         z-index: 50;
         right: calc(80px + env(safe-area-inset-right));
         bottom: calc(20px + env(safe-area-inset-bottom));
-        width: 52px;
-        height: 52px;
+        width: 42px;
+        height: 42px;
         border: 0;
         border-radius: 50%;
         color: #fff8ef;
@@ -500,8 +669,8 @@
       }
 
       .language-toggle:hover {
-        background: transparent;
-        box-shadow: none;
+        background: rgba(255, 255, 255, 0.12);
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.18);
         transform: translateY(-2px);
       }
 
@@ -574,8 +743,8 @@
       }
 
       .cover {
-        min-height: 1160px;
-        padding: 65px 30px 80px;
+        min-height: 900px;
+        padding: 20px 30px 20px;
         text-align: center;
       }
 
@@ -584,26 +753,56 @@
         margin: 0;
         color: var(--wine);
         font-family: "Cormorant Garamond", "Times New Roman", serif;
-        font-size: 18px;
-        font-weight: 600;
+        font-size: 21px;
+        font-weight: 700;
         letter-spacing: 0.22em;
         text-transform: uppercase;
       }
 
       .envelope-scene {
         position: relative;
-        width: min(100%, 420px);
-        aspect-ratio: 333 / 384;
+        width: min(100%, 500px);
+        aspect-ratio: 895 / 1120;
         height: auto;
         margin: 35px auto 0;
+      }
+
+      .envelope-back-art,
+      .envelope-front-art,
+      .stamp-art {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+        pointer-events: none;
+      }
+
+      .envelope-back-art {
+        z-index: 10;
+        inset: 0;
+      }
+
+      .envelope-front-art {
+        z-index: 30;
+        inset: 0;
+      }
+
+      .stamp-art {
+        z-index: 40;
+        top: 53%;
+        left: 50%;
+        width: 22%;
+        height: auto;
+        transform: translateX(-50%);
+        filter: drop-shadow(0 5px 5px rgba(48, 20, 20, 0.28));
       }
 
       .portrait {
         position: absolute;
         z-index: 20;
-        top: 2%;
-        left: 33%;
-        width: 64%;
+        top: 14%;
+        left: 27%;
+        width: 58%;
         aspect-ratio: 221 / 309;
         padding: 7px;
         background: #fffdfa;
@@ -612,11 +811,21 @@
         transform: rotate(12deg);
         transform-origin: center;
         will-change: transform;
+        cursor: pointer;
+        transition: transform 650ms ease;
       }
 
       .portrait.is-raised {
-        z-index: 40;
+        z-index: 50;
         animation-play-state: paused;
+        transform: translateY(-45%) rotate(0deg) scale(1.02);
+      }
+
+      @media (hover: none), (pointer: coarse) {
+        .portrait {
+          animation: none;
+          transition: transform 480ms ease-out;
+        }
       }
 
       @keyframes portrait-float {
@@ -641,9 +850,9 @@
       .bouquet {
         position: absolute;
         z-index: 25;
-        top: -12%;
-        left: -2%;
-        width: 42%;
+        top: 1%;
+        left: 12%;
+        width: 32%;
         height: auto;
         filter: drop-shadow(0 7px 8px rgba(55, 23, 29, 0.22));
         pointer-events: none;
@@ -663,7 +872,43 @@
         }
       }
 
+      @keyframes flower-breathe {
+        0%,
+        100% {
+          translate: 0 0;
+          rotate: 0deg;
+        }
+        35% {
+          translate: 0 -5px;
+          rotate: 0.7deg;
+        }
+        70% {
+          translate: 0 3px;
+          rotate: -0.5deg;
+        }
+      }
+
+      .landing-bouquet,
+      .bouquet {
+        transform-origin: center;
+        animation: flower-breathe 4.8s ease-in-out infinite;
+        will-change: translate, rotate;
+      }
+
+      .landing-bouquet {
+        animation-delay: -1.2s;
+      }
+
+      .landing-bouquet.right {
+        animation-delay: -2.1s;
+      }
+
+      .bouquet {
+        animation-delay: -0.6s;
+      }
+
       .envelope-back {
+        display: none;
         position: absolute;
         z-index: 10;
         inset: 0;
@@ -696,6 +941,7 @@
       }
 
       .envelope-flap {
+        display: none;
         position: absolute;
         z-index: 15;
         top: 0;
@@ -710,6 +956,7 @@
       }
 
       .envelope-front {
+        display: none;
         position: absolute;
         z-index: 30;
         right: 0;
@@ -807,7 +1054,7 @@
         z-index: 7;
         display: grid;
         gap: 0;
-        margin: 58px 0 0;
+        margin: -35px 0 0;
         color: var(--wine-deep);
         font-family: "Viaoda Libre", "The Nautigal", cursive;
         font-size: clamp(48px, 7vw, 58px);
@@ -833,12 +1080,25 @@
         transform: translate(-50%, -50%);
       }
 
+      .cover-invite {
+        position: relative;
+        z-index: 7;
+        margin: 18px 0 0;
+        color: var(--wine);
+        font-family: "Cormorant Garamond", "Times New Roman", serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        line-height: 1.4;
+      }
+
       .cover-date {
         margin: 16px 0 24px;
         color: var(--wine);
         font-family: "Cormorant Garamond", "Times New Roman", serif;
-        font-size: 18px;
-        font-weight: 500;
+        font-size: 21px;
+        font-weight: 700;
         letter-spacing: 0.08em;
         line-height: 1.4;
       }
@@ -848,7 +1108,113 @@
         flex-wrap: wrap;
         justify-content: center;
         gap: 12px;
-        margin-top: 20px;
+        margin-top: 12px;
+      }
+
+      .scroll-cue {
+        position: fixed;
+        z-index: 45;
+        top: 50%;
+        display: inline-flex;
+        width: 26px;
+        min-height: 55px;
+        align-items: center;
+        justify-content: center;
+        color: var(--wine);
+        text-decoration: none;
+        transform: translateY(-50%);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 180ms ease, visibility 180ms ease;
+      }
+
+      .scroll-cue-up {
+        transform: translateY(calc(-100% - 1px));
+      }
+
+      .scroll-cue-down {
+        transform: translateY(1px);
+      }
+
+      body.invitation-open .scroll-cue {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      body.invitation-open:not(.scrolled-away-from-cover) .scroll-cue-up {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      body.at-page-end .scroll-cue-down {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      body.at-page-end .scroll-cue-down {
+        display: none;
+      }
+
+      @media (max-width: 700px) {
+        body.at-page-end .scroll-cue-down {
+          display: none;
+        }
+      }
+
+      .scroll-cue-left {
+        left: calc(18px + env(safe-area-inset-left));
+      }
+
+      .scroll-cue-right {
+        right: calc(18px + env(safe-area-inset-right));
+      }
+
+      .scroll-cue svg {
+        width: 26px;
+        height: 55px;
+        overflow: visible;
+      }
+
+      .scroll-cue path {
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 2.8;
+        animation: scroll-cue-pulse 1.8s ease-in-out infinite;
+      }
+
+      .scroll-cue path:nth-child(2) {
+        animation-delay: 160ms;
+      }
+
+      .scroll-cue path:nth-child(3) {
+        animation-delay: 320ms;
+      }
+
+      @keyframes scroll-cue-pulse {
+        0%, 100% {
+          opacity: 0.38;
+          transform: translateY(-1px);
+        }
+        50% {
+          opacity: 1;
+          transform: translateY(3px);
+        }
+      }
+
+      @media (min-width: 901px) {
+        .scroll-cue-left {
+          left: calc(50% - 432px);
+        }
+
+        .scroll-cue-right {
+          right: calc(50% - 432px);
+        }
       }
 
       .open-button {
@@ -941,17 +1307,40 @@
       .details-bouquet {
         position: absolute;
         z-index: 2;
-        top: 225px;
-        right: 14px;
-        width: clamp(145px, 20vw, 195px);
+        width: clamp(135px, 15vw, 150px);
         height: auto;
         filter: drop-shadow(0 8px 10px rgba(37, 14, 16, 0.2));
         pointer-events: none;
       }
 
+      .details-bouquet.top-left {
+        top: -10px;
+        left: -8px;
+        transform: scaleY(-1);
+        transform-origin: center;
+      }
+
+      .details-bouquet.top-right {
+        top: -10px;
+        right: -8px;
+        transform: rotate(180deg);
+        transform-origin: center;
+      }
+
+      .details-bouquet.bottom-left {
+        bottom: -12px;
+        left: -8px;
+      }
+
+      .details-bouquet.bottom-right {
+        right: -8px;
+        bottom: -12px;
+      }
+
       .invitation-details .heading {
-        color: #f4e6d7;
-        font-size: 32px;
+        color: #fff7ed;
+        font-size: 34px;
+        text-shadow: 0 1px 2px rgba(30, 8, 12, 0.45);
       }
 
       .heading {
@@ -975,34 +1364,38 @@
 
       .parent-family {
         padding: 0 12px;
-        color: #d7bfae;
+        color: #fff1e3;
         font-family: var(--serif);
-        font-size: 18px;
-        line-height: 1.48;
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 1.42;
       }
 
       .parent-family strong {
         display: block;
         color: #fff5e9;
-        font-size: 21px;
-        font-weight: 500;
+        font-size: 23px;
+        font-weight: 600;
       }
 
       .parent-family .family-address {
         display: block;
         margin-top: 8px;
-        color: #c9a99a;
+        color: #fff0df;
         font-family: var(--sans);
-        font-size: 10px;
+        font-size: 11px;
+        font-weight: 600;
         letter-spacing: 0.11em;
+        line-height: 1.5;
         text-transform: uppercase;
       }
 
       .invitation-note {
         max-width: 560px;
         margin: 0 auto 18px;
-        color: #ead5c4;
-        font-size: 10px;
+        color: #fff2e5;
+        font-size: 12px;
+        font-weight: 600;
         letter-spacing: 0.19em;
         line-height: 1.9;
         text-transform: uppercase;
@@ -1025,16 +1418,17 @@
 
       .couple-person h3 {
         margin: 0;
-        color: #f5dfc8;
+        color: #fff8ef;
         font-family: var(--serif);
-        font-size: clamp(33px, 5vw, 49px);
-        font-weight: 500;
+        font-size: clamp(36px, 5vw, 52px);
+        font-weight: 600;
       }
 
       .couple-person p {
         margin: 2px 0 0;
-        color: #c9aa9a;
-        font-size: 9px;
+        color: #fff0df;
+        font-size: 11px;
+        font-weight: 700;
         letter-spacing: 0.16em;
         text-transform: uppercase;
       }
@@ -1056,8 +1450,9 @@
 
       .ceremony-title {
         margin: 0 0 18px;
-        color: #ead5c4;
-        font-size: 10px;
+        color: #fff2e5;
+        font-size: 12px;
+        font-weight: 600;
         letter-spacing: 0.17em;
         line-height: 1.8;
         text-transform: uppercase;
@@ -1125,8 +1520,12 @@
       }
 
       .album .heading {
-        margin-bottom: 20px;
-        font-size: 20px;
+        margin-bottom: 24px;
+        color: #5a1721;
+        font-size: 28px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-shadow: 0 1px 1px rgba(68, 24, 28, 0.16);
       }
 
       .carousel {
@@ -1150,9 +1549,11 @@
 
       .carousel-image {
         display: block;
-        width: min(100%, 290px);
-        height: clamp(360px, 53vw, 430px);
-        object-fit: cover;
+        width: auto;
+        height: auto;
+        max-width: min(100%, 500px);
+        max-height: min(430px, 68vh);
+        object-fit: contain;
         border-radius: 8px;
         backface-visibility: hidden;
         background: #e2d8ce;
@@ -1359,25 +1760,50 @@
       .reception-bouquet {
         position: absolute;
         z-index: 2;
-        top: 150px;
-        left: max(14px, calc(50% - 390px));
-        width: clamp(120px, 15vw, 145px);
+        width: clamp(135px, 15vw, 150px);
         height: auto;
         filter: drop-shadow(0 8px 10px rgba(37, 14, 16, 0.2));
         pointer-events: none;
       }
 
+      .reception-bouquet.top-left {
+        top: -10px;
+        left: -8px;
+        transform: scaleY(-1);
+        transform-origin: center;
+      }
+
+      .reception-bouquet.top-right {
+        top: -10px;
+        right: -8px;
+        transform: rotate(180deg);
+        transform-origin: center;
+      }
+
+      .reception-bouquet.bottom-left {
+        bottom: -12px;
+        left: -8px;
+      }
+
+      .reception-bouquet.bottom-right {
+        right: -8px;
+        bottom: -12px;
+      }
+
       .reception .heading {
         margin-bottom: 20px;
         color: #f4e6d7;
-        font-size: 30px;
+        font-size: 34px;
+        letter-spacing: 0.08em;
+        text-shadow: 0 1px 2px rgba(30, 8, 12, 0.45);
       }
 
       .reception-time {
         margin: 0 0 12px;
-        color: #f3e6d8;
+        color: #fff7ed;
         font-family: var(--serif);
-        font-size: 23px;
+        font-size: 26px;
+        font-weight: 600;
       }
 
       .reception .date-mark {
@@ -1391,21 +1817,28 @@
 
       .reception .date-mark .time,
       .reception .date-mark .month-year {
-        font-size: 12px;
+        color: #fff6ed;
+        font-size: 14px;
         letter-spacing: 0.04em;
       }
 
       .reception .date-mark .time strong,
       .reception .date-mark .month-year strong {
         font-family: var(--serif);
-        font-size: 20px;
+        font-size: 22px;
         font-style: italic;
       }
 
       .reception .date-mark .day-number {
         font-family: var(--serif);
-        font-size: 68px;
+        font-size: 72px;
         font-style: italic;
+      }
+
+      .reception .lunar-date {
+        color: #fff0df;
+        font-size: 17px;
+        font-weight: 600;
       }
 
       .event-hours {
@@ -1418,8 +1851,9 @@
       .event-hour {
         min-width: 100px;
         padding: 8px 15px;
-        color: #d9bdb0;
-        font-size: 10px;
+        color: #fff2e8;
+        font-size: 12px;
+        font-weight: 700;
         letter-spacing: 0.12em;
         text-transform: uppercase;
       }
@@ -1427,10 +1861,10 @@
       .event-hour strong {
         display: block;
         margin-top: 5px;
-        color: #f3e6d8;
+        color: #fffaf4;
         font-family: var(--serif);
-        font-size: 24px;
-        font-weight: 500;
+        font-size: 26px;
+        font-weight: 700;
       }
 
       .calendar {
@@ -1448,19 +1882,20 @@
         margin: 0 0 13px;
         padding-bottom: 10px;
         border-bottom: 1px solid rgba(96, 26, 40, 0.28);
-        color: #8c6266;
+        color: #70333a;
         font-family: var(--script);
-        font-size: 25px;
-        font-weight: 500;
+        font-size: 28px;
+        font-weight: 600;
       }
 
       .calendar-grid {
         display: grid;
         grid-template-columns: repeat(7, 1fr);
         gap: 4px 0;
-        color: #72504a;
+        color: #4f3531;
         font-family: var(--serif);
-        font-size: 13px;
+        font-size: 15px;
+        font-weight: 600;
       }
 
       .calendar-grid span {
@@ -1470,9 +1905,9 @@
       }
 
       .calendar-grid .weekday {
-        color: #9b7770;
-        font-size: 12px;
-        font-weight: 600;
+        color: #79544f;
+        font-size: 13px;
+        font-weight: 700;
       }
 
       .calendar-grid .wedding-day {
@@ -1489,11 +1924,20 @@
       .calendar-grid .wedding-day::before {
         position: absolute;
         z-index: -1;
+        top: 50%;
+        left: 50%;
         color: var(--wine);
         content: "♥";
         font-size: 36px;
         line-height: 1;
+        transform: translate(-50%, -50%);
         filter: drop-shadow(0 2px 2px rgba(38, 14, 18, 0.24));
+        transform-origin: 50% 55%;
+      }
+
+      .calendar-grid .wedding-day:hover::before,
+      .calendar-grid .wedding-day:focus-visible::before {
+        animation: calendar-heartbeat 1.8s ease-in-out infinite;
       }
 
       .calendar-actions {
@@ -1503,6 +1947,15 @@
         gap: 11px;
       }
 
+      .reception-invitation {
+        margin: 0 0 17px;
+        color: #fff7ed;
+        font-family: var(--serif);
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+
       .reception .calendar-actions .text-link {
         border: 0;
         border-radius: 24px;
@@ -1510,6 +1963,7 @@
         background: #eee5d8;
         font-family: var(--serif);
         font-size: 12px;
+        font-weight: 700;
         letter-spacing: 0.06em;
         text-decoration: none;
         text-transform: uppercase;
@@ -1529,6 +1983,7 @@
         background: #eee5d8;
         font-family: var(--serif);
         font-size: 12px;
+        font-weight: 700;
         letter-spacing: 0.06em;
       }
 
@@ -1870,13 +2325,35 @@
 
       .schedule-bouquet {
         position: absolute;
-        z-index: 1;
-        top: 34px;
-        right: -53px;
-        width: 160px;
-        height: 390px;
-        object-fit: contain;
+        z-index: 2;
+        width: clamp(135px, 15vw, 150px);
+        height: auto;
+        filter: drop-shadow(0 8px 10px rgba(37, 14, 16, 0.2));
         pointer-events: none;
+      }
+
+      .schedule-bouquet.top-left {
+        top: -10px;
+        left: -8px;
+        transform: scaleY(-1);
+        transform-origin: center;
+      }
+
+      .schedule-bouquet.top-right {
+        top: -10px;
+        right: -8px;
+        transform: rotate(180deg);
+        transform-origin: center;
+      }
+
+      .schedule-bouquet.bottom-left {
+        bottom: -12px;
+        left: -8px;
+      }
+
+      .schedule-bouquet.bottom-right {
+        right: -8px;
+        bottom: -12px;
       }
 
       .timeline {
@@ -1944,6 +2421,7 @@
         width: min(100%, 560px);
         margin: 0 auto 56px;
         padding: 39px 58px 48px;
+        scroll-margin-top: 24px;
         border: 1px solid rgba(96, 26, 40, 0.12);
         border-radius: 12px;
         background:
@@ -1955,19 +2433,20 @@
       .guestbook-card .heading {
         margin-bottom: 25px;
         color: var(--wine);
-        font-size: 27px;
+        font-size: 31px;
         letter-spacing: 0.04em;
       }
 
       .guestbook-bouquet {
         position: absolute;
-        bottom: -47px;
-        left: -42px;
-        width: 175px;
-        height: 190px;
-        object-fit: contain;
-        object-position: left bottom;
+        z-index: 2;
+        bottom: -12px;
+        left: -8px;
+        width: clamp(150px, 19vw, 180px);
+        height: auto;
+        filter: drop-shadow(0 8px 10px rgba(37, 14, 16, 0.2));
         pointer-events: none;
+        animation: none;
       }
 
       .guestbook-form {
@@ -1988,7 +2467,7 @@
         color: var(--ink);
         background: rgba(252, 250, 245, 0.76);
         font-family: var(--serif);
-        font-size: 15px;
+        font-size: 18px;
         transition: outline-color 180ms ease, background 180ms ease;
       }
 
@@ -1999,7 +2478,9 @@
 
       .guestbook-form input::placeholder,
       .guestbook-form textarea::placeholder {
-        color: #a98d84;
+        color: #80675f;
+        font-size: 17px;
+        opacity: 1;
       }
 
       .guestbook-form input:focus,
@@ -2026,15 +2507,10 @@
         background: var(--wine);
         cursor: pointer;
         font-family: var(--serif);
-        font-size: 14px;
+        font-size: 16px;
         font-weight: 600;
         white-space: nowrap;
         transition: background 180ms ease, transform 180ms ease;
-      }
-
-      .guestbook-form button:hover {
-        background: var(--wine-deep);
-        transform: translateY(-1px);
       }
 
       .guestbook-form button:focus-visible {
@@ -2071,10 +2547,10 @@
       }
 
       .wish {
-        padding: 15px 17px 16px;
-        border: 1px solid rgba(96, 26, 40, 0.22);
+        padding: 18px 20px 19px;
+        border: 1px solid rgba(96, 26, 40, 0.32);
         border-radius: 9px;
-        background: rgba(252, 250, 245, 0.82);
+        background: rgba(252, 250, 245, 0.96);
       }
 
       .wish-header {
@@ -2086,28 +2562,30 @@
 
       .wish strong {
         color: var(--wine);
-        font-family: var(--serif);
-        font-size: 18px;
-        font-weight: 600;
+        font-family: "Lora", Georgia, serif;
+        font-size: 17px;
+        font-weight: 500;
+        line-height: 1.35;
       }
 
       .wish time {
         flex: 0 0 auto;
-        color: #a18379;
-        font-family: var(--serif);
+        color: #80645d;
+        font-family: "Lora", Georgia, serif;
         font-size: 12px;
+        line-height: 1.35;
       }
 
       .wish p {
-        margin: 5px 0 0;
-        color: #694c46;
-        font-family: var(--serif);
-        font-size: 15px;
-        line-height: 1.7;
+        margin: 7px 0 0;
+        color: #352827;
+        font-family: "Lora", Georgia, serif;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.6;
       }
 
-      .wish-delete,
-      .guestbook-owner-toggle {
+      .wish-delete {
         border: 1px solid rgba(96, 26, 40, 0.45);
         border-radius: 999px;
         color: var(--wine);
@@ -2121,15 +2599,8 @@
         padding: 5px 12px;
       }
 
-      .wish-delete:hover,
-      .guestbook-owner-toggle:hover {
+      .wish-delete:hover {
         background: #f1e7dc;
-      }
-
-      .guestbook-owner-toggle {
-        display: block;
-        margin: 18px auto 0;
-        padding: 8px 16px;
       }
 
       .guestbook-status {
@@ -2138,6 +2609,11 @@
         color: var(--wine);
         font-size: 13px;
         text-align: center;
+      }
+
+      .guestbook-form .guestbook-status {
+        margin: 0;
+        grid-column: 1 / -1;
       }
 
       .gift {
@@ -2149,24 +2625,23 @@
 
       .gift-card {
         position: relative;
-        width: min(100%, 520px);
+        width: min(100%, 760px);
         margin: 0 auto;
         padding: 34px 28px 32px;
-        border: 1px solid rgba(96, 26, 40, 0.12);
-        border-radius: 12px;
-        background:
-          linear-gradient(rgba(252, 250, 245, 0.93), rgba(252, 250, 245, 0.93)),
-          url("assets/wedding-architecture.webp") center / cover;
-        box-shadow: 0 12px 30px rgba(56, 35, 29, 0.14);
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
       }
 
       .gift-card .heading {
         color: var(--wine);
-        font-size: 27px;
+        font-size: 31px;
         letter-spacing: 0.04em;
       }
 
       .gift-envelope-trigger {
+        position: relative;
         display: block;
         width: min(100%, 380px);
         margin: 2px auto 0;
@@ -2175,6 +2650,51 @@
         background: transparent;
         cursor: pointer;
         touch-action: manipulation;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+
+      .gift-envelope-trigger img {
+        pointer-events: none;
+        -webkit-user-drag: none;
+      }
+
+      .gift-envelope-trigger::before,
+      .gift-envelope-trigger::after {
+        position: absolute;
+        z-index: 2;
+        width: 8px;
+        height: 16px;
+        border-radius: 2px;
+        content: "";
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .gift-envelope-trigger::before {
+        top: 18%;
+        left: 12%;
+        background: #d9b35f;
+        box-shadow:
+          58px -18px 0 #c34d67,
+          116px 8px 0 #79a99d,
+          224px -28px 0 #d8b34f,
+          278px 20px 0 #bd6a78;
+        transform: rotate(22deg);
+      }
+
+      .gift-envelope-trigger::after {
+        top: 10%;
+        right: 18%;
+        background: #78a9a0;
+        box-shadow:
+          -48px 30px 0 #d7b55c,
+          -86px -8px 0 #bc5369,
+          -225px 24px 0 #d4b68b,
+          -265px -22px 0 #75a69e;
+        transform: rotate(-18deg);
       }
 
       .gift-envelope-trigger:focus-visible {
@@ -2183,10 +2703,133 @@
       }
 
       .gift-envelopes {
-        display: block;
+        display: none;
         width: 100%;
         height: 294px;
         overflow: visible;
+      }
+
+      .gift-box-image {
+        display: block;
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-height: 294px;
+        margin: 0 auto;
+        object-fit: contain;
+        filter: drop-shadow(0 12px 12px rgba(68, 37, 42, 0.22));
+        transform-origin: 50% 85%;
+        transition: transform 260ms ease, filter 260ms ease;
+      }
+
+      .gift-mini {
+        position: absolute;
+        z-index: 3;
+        width: 62px;
+        height: 80px;
+        opacity: 0;
+        overflow: visible;
+        transform: scale(0.45) translateY(18px) rotate(var(--gift-rotate));
+        pointer-events: none;
+      }
+
+      .gift-mini img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 4px 5px rgba(68, 37, 42, 0.22));
+        border-radius: 0;
+      }
+
+      .gift-mini-1 {
+        top: 28%;
+        left: 1%;
+        --gift-rotate: -12deg;
+        --gift-delay: 0ms;
+      }
+
+      .gift-mini-2 {
+        top: 8%;
+        right: 1%;
+        --gift-rotate: 9deg;
+        --gift-delay: 180ms;
+      }
+
+      .gift-mini-3 {
+        right: 1%;
+        bottom: 18%;
+        --gift-rotate: 14deg;
+        --gift-delay: 360ms;
+      }
+
+      .gift-mini-4 {
+        bottom: 8%;
+        left: 1%;
+        --gift-rotate: -8deg;
+        --gift-delay: 540ms;
+      }
+
+      .gift-envelope-trigger:hover .gift-box-image,
+      .gift-envelope-trigger:focus-visible .gift-box-image,
+      .gift-envelope-trigger:active .gift-box-image {
+        animation: gift-box-hover 1.45s ease-in-out infinite alternate;
+        filter: drop-shadow(0 18px 15px rgba(68, 37, 42, 0.28));
+      }
+
+      .gift-envelope-trigger:hover .gift-mini,
+      .gift-envelope-trigger:focus-visible .gift-mini,
+      .gift-envelope-trigger:active .gift-mini {
+        animation: gift-mini-rise-fade 1.8s ease-in-out var(--gift-delay, 0ms) infinite;
+      }
+
+      .gift-envelope-trigger:hover::before,
+      .gift-envelope-trigger:hover::after,
+      .gift-envelope-trigger:focus-visible::before,
+      .gift-envelope-trigger:focus-visible::after,
+      .gift-envelope-trigger:active::before,
+      .gift-envelope-trigger:active::after {
+        animation: gift-confetti-drift 1.35s ease-in-out infinite alternate;
+        opacity: 0.85;
+      }
+
+      @keyframes gift-box-hover {
+        from {
+          transform: translateY(0) rotate(-1.4deg) scale(1.07);
+        }
+        to {
+          transform: translateY(-10px) rotate(1.8deg) scale(1.1);
+        }
+      }
+
+      @keyframes gift-mini-rise-fade {
+        0% {
+          opacity: 0;
+          transform: scale(0.45) translateY(22px) rotate(var(--gift-rotate));
+        }
+        18% {
+          opacity: 1;
+          transform: scale(0.82) translateY(8px) rotate(var(--gift-rotate));
+        }
+        68% {
+          opacity: 1;
+          transform: scale(1) translateY(-26px) rotate(var(--gift-rotate));
+        }
+        100% {
+          opacity: 0;
+          transform: scale(0.82) translateY(-58px) rotate(var(--gift-rotate));
+        }
+      }
+
+      @keyframes gift-confetti-drift {
+        from {
+          translate: 0 5px;
+          rotate: -8deg;
+        }
+        to {
+          translate: 0 -8px;
+          rotate: 12deg;
+        }
       }
 
       .gift-envelope-trigger:focus-visible .gift-envelope-front,
@@ -2206,6 +2849,23 @@
 
         .gift-envelope-trigger:hover .gift-envelope-back {
           animation: gift-envelope-interact-back 520ms ease-in-out infinite alternate;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .gift-envelope-trigger:hover .gift-box-image,
+        .gift-envelope-trigger:focus-visible .gift-box-image,
+        .gift-envelope-trigger:active .gift-box-image,
+        .gift-envelope-trigger:hover::before,
+        .gift-envelope-trigger:hover::after,
+        .gift-envelope-trigger:focus-visible::before,
+        .gift-envelope-trigger:focus-visible::after,
+        .gift-envelope-trigger:active::before,
+        .gift-envelope-trigger:active::after,
+        .gift-envelope-trigger:hover .gift-mini,
+        .gift-envelope-trigger:focus-visible .gift-mini,
+        .gift-envelope-trigger:active .gift-mini {
+          animation: none;
         }
       }
 
@@ -2299,10 +2959,15 @@
 
       .gift-card p {
         margin: 8px 0 0;
-        color: #805d55;
+        color: #482229;
         font-family: var(--serif);
-        font-size: 15px;
+        font-size: 21px;
+        font-weight: 600;
         line-height: 1.8;
+        white-space: nowrap;
+        text-shadow:
+          0 1px 0 rgba(255, 255, 255, 0.82),
+          0 0 3px rgba(255, 255, 255, 0.72);
       }
 
       .gift-card button {
@@ -2319,13 +2984,8 @@
         background: var(--wine);
         cursor: pointer;
         font-family: var(--serif);
-        font-size: 14px;
+        font-size: 16px;
         transition: background 180ms ease, transform 180ms ease;
-      }
-
-      .gift-open-button:hover {
-        background: var(--wine-deep);
-        transform: translateY(-1px);
       }
 
       .gift-open-button:focus-visible,
@@ -2333,6 +2993,88 @@
       .gift-qr-download:focus-visible {
         outline: 3px solid rgba(181, 138, 85, 0.7);
         outline-offset: 3px;
+      }
+
+      .guestbook-form button,
+      .gift-open-button {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        border-radius: 999px;
+        background-image:
+          linear-gradient(110deg, transparent 34%, rgba(255, 255, 255, 0.38) 50%, transparent 66%),
+          linear-gradient(var(--wine), var(--wine));
+        background-position: -48px 0, 0 0;
+        background-repeat: no-repeat;
+        background-size: 48px 100%, 100% 100%;
+        animation: invitation-button-shine 3s ease-in-out infinite;
+      }
+
+      .guestbook-form button:hover,
+      .gift-open-button:hover {
+        transform: translateY(-2px) scale(1.04);
+        box-shadow: 0 5px 16px rgba(96, 26, 40, 0.28);
+      }
+
+      .guestbook-form button:active,
+      .gift-open-button:active {
+        transform: translateY(1px) scale(0.96);
+        box-shadow: 0 0 0 5px rgba(181, 138, 85, 0.24), inset 0 2px 6px rgba(45, 10, 19, 0.28);
+      }
+
+      .guestbook-form button.is-activating,
+      .gift-open-button.is-activating {
+        animation:
+          opening-button-flash 620ms ease-out both,
+          invitation-button-shine 620ms ease-in-out both;
+      }
+
+      .invitation button,
+      .invitation .text-link,
+      .invitation .cover-album-link,
+      .invitation .gift-qr-download {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+      }
+
+      .invitation .carousel-arrow {
+        position: absolute;
+      }
+
+      .invitation .gift-dialog-close {
+        position: absolute;
+      }
+
+      .invitation button::before,
+      .invitation .text-link::before,
+      .invitation .cover-album-link::before,
+      .invitation .gift-qr-download::before {
+        position: absolute;
+        z-index: 2;
+        top: -35%;
+        bottom: -35%;
+        left: -70%;
+        width: 42%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.58), transparent);
+        content: "";
+        opacity: 0;
+        pointer-events: none;
+        transform: skewX(-18deg);
+      }
+
+      .invitation button:hover::before,
+      .invitation .text-link:hover::before,
+      .invitation .cover-album-link:hover::before,
+      .invitation .gift-qr-download:hover::before {
+        animation: invitation-hover-shine 650ms ease-out 1;
+      }
+
+      .invitation button.is-activating,
+      .invitation .text-link.is-activating,
+      .invitation .cover-album-link.is-activating,
+      .invitation .gift-qr-download.is-activating {
+        animation: invitation-control-flash 620ms ease-out both;
       }
 
       .gift-dialog {
@@ -2415,6 +3157,16 @@
         gap: 22px;
         width: min(100%, 570px);
         margin: 0 auto;
+      }
+
+      .gift-thanks {
+        margin: 22px 0 0;
+        color: var(--wine);
+        font-family: var(--serif);
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.45;
+        text-align: center;
       }
 
       .gift-account {
@@ -2510,24 +3262,76 @@
       .closing p {
         margin: 0;
         font-family: var(--serif);
-        font-size: 24px;
+        font-size: 28px;
       }
 
       .closing .closing-names {
         margin-top: 9px;
         color: var(--wine-deep);
-        font-size: 32px;
+        font-family: "Cormorant Garamond", "Times New Roman", serif;
+        font-size: 28px;
+        line-height: 1.35;
+      }
+
+      .closing .closing-names span {
+        color: var(--wine);
       }
 
       .closing .image-credit {
         margin-top: 20px;
-        color: var(--muted);
+        color: #6d625f;
         font-family: var(--sans);
-        font-size: 10px;
+        font-size: 11px;
+        line-height: 1.55;
       }
 
       .closing .copyright {
         margin-top: 4px;
+      }
+
+      .share-wrap {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        margin-top: 18px;
+      }
+
+      .share-toggle {
+        display: inline-flex;
+        min-width: 210px;
+        min-height: 46px;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 0 24px;
+        border: 1px solid var(--wine);
+        border-radius: 999px;
+        color: #fff9f1;
+        background: var(--wine);
+        font-family: var(--serif);
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .share-toggle svg {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 auto;
+      }
+
+      .share-toggle:hover {
+        background: var(--wine-deep);
+        box-shadow: 0 5px 16px rgba(96, 26, 40, 0.16);
+      }
+
+      .share-status {
+        min-height: 18px;
+        margin-top: 8px !important;
+        color: var(--wine) !important;
+        font-family: var(--sans) !important;
+        font-size: 12px !important;
       }
 
       .image-credit a {
@@ -2538,6 +3342,7 @@
 
       @media (max-width: 620px) {
         .landing-card {
+          top: clamp(110px, 16vh, 145px);
           width: min(100%, 430px);
           min-height: 370px;
           padding: 30px 24px 26px;
@@ -2557,11 +3362,11 @@
         }
 
         .cover-countdown-value {
-          font-size: 20px;
+          font-size: 24px;
         }
 
         .cover-countdown-label {
-          font-size: 10px;
+          font-size: 12px;
         }
 
         .landing-open {
@@ -2582,13 +3387,13 @@
         }
 
         .cover {
-          min-height: 1010px;
+          min-height: 840px;
           padding-top: 48px;
-          padding-bottom: 58px;
+          padding-bottom: 24px;
         }
 
         .envelope-scene {
-          width: min(100%, 420px);
+          width: min(100%, 660px);
           margin-top: 28px;
         }
 
@@ -2603,12 +3408,21 @@
         }
 
         .cover-names {
-          margin-top: 32px;
+          margin-top: 18px;
           font-size: clamp(42px, 12vw, 52px);
         }
 
         .cover-actions {
           gap: 8px;
+          margin-top: 8px;
+        }
+
+        .scroll-cue {
+          width: 20px;
+        }
+
+        .scroll-cue svg {
+          width: 20px;
         }
 
         .cover-actions .open-button,
@@ -2629,9 +3443,27 @@
         }
 
         .details-bouquet {
-          top: 300px;
-          right: -7px;
-          width: 84px;
+          width: 105px;
+        }
+
+        .details-bouquet.top-left {
+          top: -8px;
+          left: -10px;
+        }
+
+        .details-bouquet.top-right {
+          top: -8px;
+          right: -10px;
+        }
+
+        .details-bouquet.bottom-left {
+          bottom: -8px;
+          left: -10px;
+        }
+
+        .details-bouquet.bottom-right {
+          right: -10px;
+          bottom: -8px;
         }
 
         .reception-card {
@@ -2639,23 +3471,41 @@
         }
 
         .reception-bouquet {
-          top: 135px;
-          left: -8px;
-          width: 82px;
+          width: 105px;
+        }
+
+        .reception-bouquet.top-left {
+          top: -8px;
+          left: -10px;
+        }
+
+        .reception-bouquet.top-right {
+          top: -8px;
+          right: -10px;
+        }
+
+        .reception-bouquet.bottom-left {
+          bottom: -8px;
+          left: -10px;
+        }
+
+        .reception-bouquet.bottom-right {
+          right: -10px;
+          bottom: -8px;
         }
 
         .reception .heading {
-          font-size: 25px;
+          font-size: 27px;
         }
 
         .reception-time {
-          font-size: 20px;
+          font-size: 22px;
         }
 
         .reception .date-mark .time,
         .reception .date-mark .month-year {
           min-width: 66px;
-          font-size: 8px;
+          font-size: 10px;
         }
 
         .reception .date-mark .day-number {
@@ -2665,25 +3515,42 @@
 
         .reception .date-mark .time strong,
         .reception .date-mark .month-year strong {
-          font-size: 18px;
+          font-size: 19px;
         }
 
         .reception .lunar-date {
-          font-size: 13px;
+          font-size: 15px;
+        }
+
+        .event-hour {
+          font-size: 11px;
+        }
+
+        .event-hour strong {
+          font-size: 24px;
         }
 
         .calendar {
           padding: 16px 12px 18px;
         }
 
+        .reception-invitation {
+          margin-bottom: 15px;
+          font-size: 18px;
+        }
+
         .calendar-grid {
-          font-size: 11px;
+          font-size: 13px;
+        }
+
+        .calendar-grid .weekday {
+          font-size: 12px;
         }
 
         .invitation-details .heading {
           max-width: 280px;
           margin: 0 auto;
-          font-size: 26px;
+          font-size: 28px;
         }
 
         .heading {
@@ -2691,17 +3558,42 @@
         }
 
         .parents {
-          gap: 12px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          align-items: stretch;
+          gap: 8px;
           margin: 28px auto 34px;
         }
 
         .parent-family {
+          display: flex;
+          min-width: 0;
+          height: 100%;
+          flex-direction: column;
           padding: 0 4px;
-          font-size: 15px;
+          overflow-wrap: anywhere;
+          font-size: 16px;
         }
 
         .parent-family strong {
-          font-size: 17px;
+          font-size: 18px;
+          line-height: 1.35;
+        }
+
+        .parent-family .family-address {
+          margin-top: auto;
+          padding-top: 8px;
+          min-height: 4.5em;
+          font-size: 10px;
+          overflow-wrap: anywhere;
+          letter-spacing: 0.08em;
+          line-height: 1.5;
+        }
+
+
+
+        .invitation-note,
+        .ceremony-title {
+          font-size: 11px;
         }
 
         .couple-names {
@@ -2715,7 +3607,7 @@
         }
 
         .couple-person h3 {
-          font-size: 39px;
+          font-size: 41px;
         }
 
         .date-mark {
@@ -2742,7 +3634,7 @@
         }
 
         .carousel-image {
-          height: clamp(300px, 96vw, 360px);
+          max-height: clamp(300px, 96vw, 360px);
         }
 
         .carousel-arrow.previous {
@@ -2805,14 +3697,13 @@
 
         .guestbook-card .heading {
           margin-bottom: 22px;
-          font-size: 24px;
+          font-size: 27px;
         }
 
         .guestbook-bouquet {
-          bottom: -37px;
-          left: -17px;
-          width: 112px;
-          height: 125px;
+          bottom: -8px;
+          left: -10px;
+          width: 105px;
         }
 
         .guestbook-form {
@@ -2824,13 +3715,23 @@
           min-height: 42px;
         }
 
+        .guestbook-form input,
+        .guestbook-form textarea {
+          font-size: 17px;
+        }
+
+        .guestbook-form input::placeholder,
+        .guestbook-form textarea::placeholder {
+          font-size: 16px;
+        }
+
         .wishes {
           max-height: 400px;
           padding-right: 6px;
         }
 
         .wish {
-          padding: 13px 12px;
+          padding: 15px 14px;
         }
 
         .wish-header {
@@ -2839,15 +3740,16 @@
         }
 
         .wish strong {
-          font-size: 17px;
+          font-size: 16px;
         }
 
         .wish time {
-          font-size: 10px;
+          font-size: 11px;
         }
 
         .wish p {
-          font-size: 14px;
+          font-size: 16px;
+          line-height: 1.5;
         }
 
         .gift {
@@ -2856,11 +3758,30 @@
         }
 
         .gift-card {
-          padding: 29px 18px 26px;
+          padding: 29px 4px 26px;
         }
 
         .gift-card .heading {
-          font-size: 24px;
+          font-size: 27px;
+        }
+
+        .gift-card p {
+          font-size: clamp(15px, 4.2vw, 20px);
+          letter-spacing: -0.045em;
+        }
+
+        .closing p {
+          font-size: 23px;
+          line-height: 1.35;
+        }
+
+        .closing .closing-names {
+          font-size: 23px;
+          line-height: 1.35;
+        }
+
+        .closing .image-credit {
+          font-size: 11px;
         }
 
         .gift-envelope-trigger {
@@ -2919,10 +3840,27 @@
         }
 
         .schedule-bouquet {
-          top: 60px;
-          right: 0;
-          width: 85px;
-          height: 290px;
+          width: 105px;
+        }
+
+        .schedule-bouquet.top-left {
+          top: -8px;
+          left: -10px;
+        }
+
+        .schedule-bouquet.top-right {
+          top: -8px;
+          right: -10px;
+        }
+
+        .schedule-bouquet.bottom-left {
+          bottom: -8px;
+          left: -10px;
+        }
+
+        .schedule-bouquet.bottom-right {
+          right: -10px;
+          bottom: -8px;
         }
 
         .timeline {
@@ -2957,6 +3895,47 @@
           animation-iteration-count: 1 !important;
           transition-duration: 0.01ms !important;
         }
+      }
+      /* Patch v2: tối ưu GPU/RAM khi pinch-zoom trên iPhone Safari */
+      .invitation {
+        background-blend-mode: normal;
+      }
+
+      /* Đưa will-change: auto ra ngoài @supports để ghi đè đúng cascade gốc */
+      .landing-heart,
+      .landing-bouquet,
+      .bouquet,
+      .portrait:not(.is-raised) {
+        will-change: auto;
+      }
+
+      /* Giảm số layer compositor khi đang pinch-zoom hoặc mở PhotoSwipe */
+      .invitation-falling-hearts.is-zoom-paused,
+      .invitation-falling-hearts.is-zoom-paused .landing-heart {
+        animation-play-state: paused !important;
+        opacity: 0 !important;
+      }
+
+      body.is-zoom-paused #venue-map {
+        visibility: hidden;
+      }
+
+      /* Bỏ backdrop-filter trên dialog::backdrop để tránh spike GPU RAM khi zoom */
+      .photo-viewer::backdrop,
+      .gift-dialog::backdrop {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+
+      /* Cô lập bitmap của các section ngoài khung nhìn */
+      #details,
+      #album,
+      #reception,
+      #venue,
+      #schedule,
+      .gift {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 700px;
       }
     </style>
   </head>
@@ -3147,6 +4126,7 @@
       </div>
     </section>
 
+    <div class="falling-hearts invitation-falling-hearts" id="invitation-falling-hearts" aria-hidden="true" hidden></div>
     <main class="invitation" id="invitation" hidden>
       <header class="paper-section cover" id="cover">
         <div class="cover-countdown" role="group" aria-label="Đếm ngược đến ngày cưới">
@@ -3160,6 +4140,7 @@
         <p class="save-date">Save the date</p>
         <p class="cover-date">Thứ bảy · 23 tháng 1 · 2027</p>
         <div class="envelope-scene" aria-label="Tấm ảnh cưới được đặt trong phong bì đỏ">
+          <img class="envelope-back-art" src="assets/photos/envelope/envelop-back.webp" alt="" aria-hidden="true" />
           <div class="portrait">
             <img
               src="assets/photos/envelope/1.jpg"
@@ -3167,21 +4148,14 @@
             />
           </div>
           <img class="bouquet" src="assets/wedding-flowers.webp" alt="" aria-hidden="true" />
-          <div class="envelope-back"></div>
-          <div class="envelope-flap"></div>
-          <div class="envelope-front"></div>
-          <div class="wax-seal" aria-hidden="true">
-            <svg class="wax-heart" viewBox="0 0 48 52">
-              <path class="wax-heart-shadow" d="M24 44 7.4 26.6C-1.7 16.8 3.2 5.5 12.4 5.5c5.1 0 9.2 3.1 11.6 8.2 2.3-5.1 6.5-8.2 11.6-8.2 9.2 0 14.1 11.3 5 21.1L24 44Z" />
-              <path class="wax-heart-engraving" d="M24 43 7.4 25.6C-1.7 15.8 3.2 4.5 12.4 4.5c5.1 0 9.2 3.1 11.6 8.2 2.3-5.1 6.5-8.2 11.6-8.2 9.2 0 14.1 11.3 5 21.1L24 43Z" />
-              <path class="wax-heart-highlight" d="M24 40 9.2 24.5C1.7 16.4 5.7 7.5 12.5 7.5c4.1 0 7.3 2.8 9.4 7.4" />
-            </svg>
-          </div>
+          <img class="envelope-front-art" src="assets/photos/envelope/envelop-front.webp" alt="" aria-hidden="true" />
+          <img class="stamp-art" src="assets/photos/envelope/stamp.png" alt="" aria-hidden="true" />
         </div>
         <h1 class="cover-names"><span>Tuấn Anh</span><span class="amp">&amp;</span><span>Hồng Thư</span></h1>
+        <p class="cover-invite">TRÂN TRỌNG KÍNH MỜI</p>
         <div class="cover-actions">
-          <button class="open-button" id="open-invitation" type="button">Mở thiệp</button>
-          <a class="cover-album-link" href="#album">XEM ẢNH CƯỚI</a>
+          <button class="open-button" id="rsvp-open" type="button">Xác nhận tham dự</button>
+          <a class="cover-album-link" id="cover-wishes" href="#guestbook-entry">GỬI LỜI CHÚC MỪNG</a>
         </div>
       </header>
 
@@ -3199,7 +4173,7 @@
               Ông Bà
               <strong>Nguyễn Đức May</strong>
               <strong>Trương Thị Chi Linh</strong>
-              <span class="family-address">462 Hoàng Văn Thái, Hòa Khánh Nam, Đà Nẵng</span>
+              <span class="family-address">462 Hoàng Văn Thái, Hòa Khánh, Đà Nẵng</span>
             </div>
           </div>
           <p class="invitation-note">Trân trọng báo tin lễ thành hôn của con chúng tôi</p>
@@ -3223,8 +4197,11 @@
             </div>
             <p class="lunar-date">(TỨC NGÀY <span class="lunar-number">16</span> THÁNG <span class="lunar-number">12</span> NĂM BÍNH NGỌ)</p>
           </div>
+          <img class="details-bouquet top-left" src="assets/rose-br-left.webp" alt="" aria-hidden="true" />
+          <img class="details-bouquet top-right" src="assets/rose-br-left.webp" alt="" aria-hidden="true" />
+          <img class="details-bouquet bottom-left" src="assets/rose-br-left.webp" alt="" aria-hidden="true" />
+          <img class="details-bouquet bottom-right" src="assets/rose-br.webp" alt="" aria-hidden="true" />
         </div>
-        <img class="details-bouquet" src="assets/wedding-flowers.webp" alt="" aria-hidden="true" />
       </section>
 
       <section class="paper-section album" id="album">
@@ -3238,14 +4215,6 @@
           <div class="carousel-dots" id="carousel-dots" aria-label="Chọn ảnh"></div>
         </div>
       </section>
-      <dialog class="photo-viewer" id="photo-viewer" aria-label="Xem ảnh cưới">
-        <button class="photo-viewer-button photo-viewer-close" id="photo-viewer-close" type="button" aria-label="Đóng ảnh">×</button>
-        <button class="photo-viewer-button photo-viewer-previous" id="photo-viewer-previous" type="button" aria-label="Ảnh trước">‹</button>
-        <img class="photo-viewer-image" id="photo-viewer-image" alt="" />
-        <button class="photo-viewer-button photo-viewer-next" id="photo-viewer-next" type="button" aria-label="Ảnh tiếp theo">›</button>
-        <p class="photo-viewer-caption" id="photo-viewer-caption"></p>
-      </dialog>
-
       <section class="paper-section reception" id="reception">
         <div class="reception-card">
           <h2 class="heading">Thông tin tiệc cưới</h2>
@@ -3264,12 +4233,15 @@
             <p class="calendar-title">Tháng 1 / 2027</p>
             <div class="calendar-grid" id="calendar-grid" aria-label="Lịch tháng 1 năm 2027"></div>
           </div>
+          <p class="reception-invitation">Trân trọng kính mời bạn đến chung vui</p>
           <div class="calendar-actions">
             <a class="text-link" id="calendar-link" href="#" download="Anh&amp;Thu_Wedding.ics">Thêm vào lịch</a>
-            <button class="outline-button" id="rsvp-open" type="button">Xác nhận tham dự</button>
           </div>
+          <img class="reception-bouquet top-left" src="assets/rose-br-left.webp" alt="" aria-hidden="true" />
+          <img class="reception-bouquet top-right" src="assets/rose-br-left.webp" alt="" aria-hidden="true" />
+          <img class="reception-bouquet bottom-left" src="assets/rose-br-left.webp" alt="" aria-hidden="true" />
+          <img class="reception-bouquet bottom-right" src="assets/rose-br.webp" alt="" aria-hidden="true" />
         </div>
-        <img class="reception-bouquet" src="assets/wedding-flowers.webp" alt="" aria-hidden="true" />
       </section>
 
       <section class="paper-section venue" id="venue">
@@ -3298,22 +4270,26 @@
             <li><time>13:00</time><span class="timeline-marker"></span><p>Cắt bánh &amp; nâng ly</p></li>
             <li><time>14:30</time><span class="timeline-marker"></span><p>Kết thúc tiệc</p></li>
           </ol>
-          <img class="schedule-bouquet" src="assets/wedding-flowers.webp" alt="" aria-hidden="true" />
+          <img class="schedule-bouquet top-left" src="assets/rose-br-left.webp" alt="" aria-hidden="true" />
+          <img class="schedule-bouquet top-right" src="assets/rose-br-left.webp" alt="" aria-hidden="true" />
+          <img class="schedule-bouquet bottom-left" src="assets/rose-br-left.webp" alt="" aria-hidden="true" />
+          <img class="schedule-bouquet bottom-right" src="assets/rose-br.webp" alt="" aria-hidden="true" />
         </div>
       </section>
 
       <section class="paper-section guestbook" id="guestbook">
-        <div class="guestbook-card">
+        <div class="guestbook-card" id="guestbook-entry">
           <h2 class="heading">Sổ lưu bút</h2>
           <form class="guestbook-form" id="guestbook-form">
-            <input name="name" aria-label="Tên của bạn" placeholder="Nhập tên*" maxlength="100" required />
-            <textarea name="message" aria-label="Lời chúc" placeholder="Nhập lời chúc*" maxlength="1000" required></textarea>
+            <input id="guestbook-name" name="name" aria-label="Tên của bạn" placeholder="Vui lòng nhập tên của bạn*" maxlength="100" required />
+            <textarea name="message" aria-label="Lời chúc" placeholder="Vui lòng nhập lời chúc ở đây nhé*" maxlength="1000" required></textarea>
             <div class="guestbook-form-actions">
               <span class="guestbook-flourish" aria-hidden="true">✧</span>
               <button type="submit">Gửi lời chúc</button>
             </div>
+            <p class="guestbook-status" id="guestbook-status" role="status" aria-live="polite"></p>
           </form>
-          <img class="guestbook-bouquet" src="assets/wedding-flowers.webp" alt="" aria-hidden="true" />
+          <img class="guestbook-bouquet" src="assets/rose-br-left.webp" alt="" aria-hidden="true" />
         </div>
         <div class="wishes" id="wishes" aria-label="Lời chúc của khách mời" aria-live="polite">
           <article class="wish" id="guestbook-welcome">
@@ -3323,8 +4299,6 @@
             <p>Chúng mình rất mong được đón bạn trong ngày vui đặc biệt này.</p>
           </article>
         </div>
-        <button class="guestbook-owner-toggle" id="guestbook-owner-toggle" type="button">Quản lý sổ lưu bút</button>
-        <p class="guestbook-status" id="guestbook-status" role="status" aria-live="polite"></p>
       </section>
 
       <dialog class="rsvp-dialog" id="rsvp-dialog">
@@ -3375,6 +4349,11 @@
         <div class="gift-card">
           <h2 class="heading">Hộp quà mừng</h2>
           <button class="gift-envelope-trigger" id="gift-envelope-trigger" type="button" aria-label="Mở hộp quà mừng và xem mã QR" aria-haspopup="dialog">
+          <span class="gift-mini gift-mini-1" aria-hidden="true"><img src="assets/photos/gift-box/gift-box.webp" alt="" /></span>
+          <span class="gift-mini gift-mini-2" aria-hidden="true"><img src="assets/photos/gift-box/gift-box.webp" alt="" /></span>
+          <span class="gift-mini gift-mini-3" aria-hidden="true"><img src="assets/photos/gift-box/gift-box.webp" alt="" /></span>
+          <span class="gift-mini gift-mini-4" aria-hidden="true"><img src="assets/photos/gift-box/gift-box.webp" alt="" /></span>
+          <img class="gift-box-image" src="assets/photos/gift-box/gift-box.webp" alt="Hộp quà mừng" draggable="false" />
           <svg class="gift-envelopes" viewBox="0 0 460 350" aria-hidden="true">
             <defs>
               <linearGradient id="envelope-front-paper" x1="0" y1="0" x2="1" y2="1">
@@ -3427,7 +4406,6 @@
           </svg>
           </button>
           <p>Món quà quý giá nhất là sự hiện diện và lời chúc phúc của bạn.</p>
-          <button class="gift-open-button" id="gift-button" type="button" aria-haspopup="dialog">Nhấn để mở</button>
         </div>
       </section>
 
@@ -3467,19 +4445,55 @@
               </a>
             </section>
           </div>
+          <p class="gift-thanks">Vợ chồng Anh&amp;Thư xin cảm ơn rất nhiều ạ 🥰</p>
         </div>
       </dialog>
 
       <footer class="closing">
         <p>Sự hiện diện của bạn là niềm vinh hạnh của gia đình chúng tôi!</p>
-        <p class="closing-names">Tuấn Anh &amp; Hồng Thư</p>
+        <p class="closing-names">Gia đình Tuấn Anh &amp; Hồng Thư xin cảm ơn rất nhiều <span aria-hidden="true">♥</span></p>
+        <div class="share-wrap">
+          <button class="share-toggle" id="share-toggle" type="button">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="1.7" />
+              <circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="1.7" />
+              <circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="1.7" />
+              <path d="m8.7 10.7 6.6-4.1m-6.6 6.7 6.6 4.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+            <span id="share-toggle-label">Chia sẻ thiệp mời</span>
+          </button>
+          <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+        </div>
         <p class="image-credit">
-          Ảnh gốc Cổng Ngọ Môn: <a href="https://commons.wikimedia.org/wiki/File:Meridian_Gate_(Ng%E1%BB%8D_M%C3%B4n),_the_southern_entrance_to_the_Imperial_City,_as_viewed_from_the_flagpole_monument_side_(K%E1%BB%B3_%C4%90%C3%A0i).jpg" target="_blank" rel="noreferrer">ElonggnolE</a>,
-          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>; ảnh đã được chuyển thể thành tranh khắc.
+          Ảnh gốc Cổng Ngọ Môn: <a href="https://commons.wikimedia.org/wiki/File:Meridian_Gate_(Ng%E1%BB%8D_M%C3%B4n),_the_southern_entrance_to_the_Imperial_City,_as_viewed_from_the_flagpole_monument_side_(K%E1%BB%B3_%C4%90%C3%A0i).jpg" target="_blank" rel="noreferrer">ElonggnolE</a>;
         </p>
         <p class="image-credit copyright">Bản quyền thuộc: chungdoi.com</p>
       </footer>
     </main>
+    <a class="scroll-cue scroll-cue-up scroll-cue-left" href="#cover" aria-label="Cuộn lên đầu trang">
+      <svg viewBox="0 0 18 28" aria-hidden="true">
+        <path d="m4 17 5-4 5 4" />
+        <path d="m4 24 5-4 5 4" />
+      </svg>
+    </a>
+    <a class="scroll-cue scroll-cue-down scroll-cue-left" href="#details" aria-label="Cuộn xuống xem nội dung thiệp">
+      <svg viewBox="0 0 18 28" aria-hidden="true">
+        <path d="m4 4 5 4 5-4" />
+        <path d="m4 11 5 4 5-4" />
+      </svg>
+    </a>
+    <a class="scroll-cue scroll-cue-up scroll-cue-right" href="#cover" aria-label="Cuộn lên đầu trang">
+      <svg viewBox="0 0 18 28" aria-hidden="true">
+        <path d="m4 17 5-4 5 4" />
+        <path d="m4 24 5-4 5 4" />
+      </svg>
+    </a>
+    <a class="scroll-cue scroll-cue-down scroll-cue-right" href="#details" aria-label="Cuộn xuống xem nội dung thiệp">
+      <svg viewBox="0 0 18 28" aria-hidden="true">
+        <path d="m4 4 5 4 5-4" />
+        <path d="m4 11 5 4 5-4" />
+      </svg>
+    </a>
 
     <audio id="background-music" src="assets/music/song.mp3" loop preload="none"></audio>
     <button
@@ -3489,21 +4503,29 @@
       aria-label="Switch to English"
       title="Switch to English"
     >EN</button>
-    <button
-      class="music-toggle"
-      id="music-toggle"
-      type="button"
-      aria-label="Bật nhạc nền"
-      aria-pressed="false"
-      title="Bật nhạc nền"
-    >
-      <span aria-hidden="true">♫</span>
-    </button>
+    <div class="music-controls" id="music-controls">
+      <button
+        class="music-toggle"
+        id="music-toggle"
+        type="button"
+        aria-label="Bật nhạc nền"
+        aria-pressed="false"
+        aria-expanded="false"
+        title="Bật nhạc nền"
+      >
+        <span aria-hidden="true">♫</span>
+      </button>
+      <div class="music-volume-controls" aria-label="Điều khiển âm lượng nhạc nền">
+        <input class="music-volume-range" id="music-volume" type="range" min="0" max="100" step="5" value="70" aria-label="Âm lượng nhạc nền" />
+      </div>
+    </div>
     <p class="music-status" id="music-status" role="status" aria-live="polite"></p>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-    <script>
+    <script type="module">
+      import PhotoSwipeLightbox from "https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.js";
+      import PhotoSwipe from "https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.js";
+
       const weddingDate = new Date("2027-01-23T12:00:00+07:00");
       const countdownDate = new Date("2027-01-23T11:00:00+07:00");
       function updateWeddingCountdown() {
@@ -3517,35 +4539,46 @@
       window.setInterval(updateWeddingCountdown, 1000);
 
       const envelopeScene = document.querySelector(".envelope-scene");
-      const envelopePortrait = envelopeScene.querySelector(".portrait");
-      if (
-        window.gsap &&
-        window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ) {
-        window.gsap.set(envelopePortrait, { force3D: true });
-        envelopePortrait.addEventListener("pointerenter", (event) => {
-          if (event.pointerType !== "mouse") return;
-          envelopePortrait.classList.add("is-raised");
-          window.gsap.to(envelopePortrait, {
-            yPercent: -65,
-            rotation: 0,
-            scale: 1.04,
-            duration: 0.85,
-            ease: "power3.out",
-            overwrite: "auto",
-          });
+      const envelopePortrait = envelopeScene?.querySelector(".portrait");
+      let portraitRaisedByClick = false;
+
+      const raiseEnvelopePortrait = () => {
+        if (!envelopePortrait) return;
+        envelopePortrait.classList.add("is-raised");
+      };
+
+      const lowerEnvelopePortrait = () => {
+        if (!envelopePortrait) return;
+        envelopePortrait.classList.remove("is-raised");
+      };
+
+      if (envelopeScene && envelopePortrait) {
+        const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        envelopePortrait.addEventListener("pointerenter", () => {
+          if (canHover) raiseEnvelopePortrait();
         });
         envelopeScene.addEventListener("pointerleave", () => {
-          window.gsap.to(envelopePortrait, {
-            yPercent: 0,
-            rotation: 12,
-            scale: 1,
-            duration: 0.7,
-            ease: "power2.inOut",
-            overwrite: "auto",
-            onComplete: () => envelopePortrait.classList.remove("is-raised"),
-          });
+          if (canHover && !portraitRaisedByClick) lowerEnvelopePortrait();
+        });
+        envelopePortrait.addEventListener("click", (event) => {
+          event.stopPropagation();
+          if (canHover) {
+            portraitRaisedByClick = !portraitRaisedByClick;
+            if (portraitRaisedByClick) raiseEnvelopePortrait();
+            else lowerEnvelopePortrait();
+          } else if (envelopePortrait.classList.contains("is-raised")) {
+            portraitRaisedByClick = false;
+            lowerEnvelopePortrait();
+          } else {
+            portraitRaisedByClick = true;
+            raiseEnvelopePortrait();
+          }
+        });
+        envelopeScene.addEventListener("click", () => {
+          if (!canHover && envelopePortrait.classList.contains("is-raised")) {
+            portraitRaisedByClick = false;
+            lowerEnvelopePortrait();
+          }
         });
       }
 
@@ -3561,11 +4594,11 @@
         [".landing-invite", "You are invited"],
         [".landing-open-label", "Open invitation"],
         [".cover-date", "Saturday · January 23 · 2027"],
-        [".cover-actions .open-button", "Open invitation"],
-        [".cover-album-link", "VIEW WEDDING PHOTOS"],
+        [".cover-invite", "We warmly invite you"],
+        [".cover-album-link", "WRITE YOUR WISHES"],
         ["#details .heading", "Wedding Ceremony"],
         [".parent-family:first-child", "Mr. and Mrs.<br /><strong>Lê Hồng Tin</strong><strong>Hồ Thị Lợi</strong><span class=\"family-address\">112 Thăng Long, Hòa Cường, Đà Nẵng</span>"],
-        [".parent-family:last-child", "Mr. and Mrs.<br /><strong>Nguyễn Đức May</strong><strong>Trương Thị Chi Linh</strong><span class=\"family-address\">462 Hoàng Văn Thái, Hòa Khánh Nam, Đà Nẵng</span>"],
+        [".parent-family:last-child", "Mr. and Mrs.<br /><strong>Nguyễn Đức May</strong><strong>Trương Thị Chi Linh</strong><span class=\"family-address\">462 Hoàng Văn Thái, Hòa Khánh, Đà Nẵng</span>"],
         [".invitation-note", "We are delighted to announce the marriage of our children"],
         ["#details .couple-person:first-child p", "Groom"],
         ["#details .couple-person:last-child p", "Bride"],
@@ -3582,6 +4615,7 @@
         ["#reception .event-hour:first-child", "Guest arrival<strong>11:00</strong>"],
         ["#reception .event-hour:last-child", "Reception begins<strong>12:00</strong>"],
         [".calendar-title", "January 2027"],
+        [".reception-invitation", "We respectfully invite you to celebrate with us"],
         ["#calendar-link", "Add to calendar"],
         ["#rsvp-open", "RSVP"],
         ["#venue .heading", "Wedding Reception Venue"],
@@ -3612,7 +4646,6 @@
         ["#rsvp-success-close", "Close"],
         [".gift-card .heading", "Wedding Gift"],
         [".gift-card > p", "Your presence and heartfelt wishes are the most precious gifts."],
-        ["#gift-button", "Open"],
         ["#gift-dialog-title", "Wedding Gift"],
         ["#gift-groom-name", "Groom · Lê Tuấn Anh"],
         ["#gift-bride-name", "Bride · Nguyễn Hồng Thư"],
@@ -3620,6 +4653,7 @@
         [".gift-account[aria-labelledby=\"gift-bride-name\"] .gift-account-owner", "NGUYỄN HỒNG THƯ"],
         [".gift-qr-download span", "Save QR code"],
         [".closing > p:first-child", "Your presence is an honor to our family!"],
+        ["#share-toggle-label", "Share invitation"],
         [".closing .image-credit:not(.copyright)", "Original image of the Meridian Gate: <a href=\"https://commons.wikimedia.org/wiki/File:Meridian_Gate_(Ng%E1%BB%8D_M%C3%B4n),_the_southern_entrance_to_the_Imperial_City,_as_viewed_from_the_flagpole_monument_side_(K%E1%BB%B3_%C4%90%C3%A0i).jpg\" target=\"_blank\" rel=\"noreferrer\">ElonggnolE</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noreferrer\">CC BY-SA 4.0</a>; adapted as an engraved illustration."],
         [".closing .copyright", "Copyright: chungdoi.com"],
       ];
@@ -3817,62 +4851,60 @@
         window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
       });
 
-      const photos = Array.from({ length: 27 }, (_, index) => ({
-        src: `assets/photos/wedding/${index + 1}.jpg`,
-        alt: `Ảnh cưới Tuấn Anh và Hồng Thư ${index + 1}`,
-        caption: "Những khoảnh khắc của chúng mình",
-      }));
+      const photoNumbers = Array.from({ length: 30 }, (_, index) => index + 1);
+      const photos = photoNumbers.map((photoNumber) => {
+        const isSmallPortrait = photoNumber === 8 || photoNumber === 15;
+        const isSlightlyNarrow = photoNumber === 14 || photoNumber === 28;
+        return {
+          src: `assets/photos/wedding/${String(photoNumber).padStart(2, "0")}.jpg`,
+          alt: `Ảnh cưới Tuấn Anh và Hồng Thư ${photoNumber}`,
+          caption: "Những khoảnh khắc của chúng mình",
+          width: isSmallPortrait ? 854 : isSlightlyNarrow ? 1066 : 1067,
+          height: isSmallPortrait ? 1280 : 1600,
+        };
+      });
       let activePhoto = 0;
       const carouselSlides = document.getElementById("carousel-slides");
       const carouselDots = document.getElementById("carousel-dots");
-      const photoViewer = document.getElementById("photo-viewer");
-      const photoViewerImage = document.getElementById("photo-viewer-image");
-      const photoViewerCaption = document.getElementById("photo-viewer-caption");
       let carouselTimer;
       let carouselSwiper;
+      let photoSwipeOpen = false;
 
       function updatePhotoDetails(index) {
         activePhoto = index;
-        const photo = photos[index];
         [...carouselDots.children].forEach((dot, dotIndex) => {
           dot.setAttribute("aria-current", String(dotIndex === index));
         });
         [...carouselSlides.querySelectorAll(".carousel-image")].forEach((image, imageIndex) => {
           image.tabIndex = imageIndex === index ? 0 : -1;
         });
-        if (photoViewer.open) {
-          photoViewerImage.src = photo.src;
-          photoViewerImage.alt = photo.alt;
-          photoViewerCaption.textContent = photo.caption;
-        }
       }
 
       function showPhoto(index) {
         const nextIndex = (index + photos.length) % photos.length;
-        if (carouselSwiper.realIndex === nextIndex) {
-          updatePhotoDetails(nextIndex);
-        } else {
+        updatePhotoDetails(nextIndex);
+        if (carouselSwiper.realIndex !== nextIndex) {
           carouselSwiper.slideToLoop(nextIndex);
         }
       }
 
       function openPhotoViewer() {
-        const photo = photos[activePhoto];
-        photoViewerImage.src = photo.src;
-        photoViewerImage.alt = photo.alt;
-        photoViewerCaption.textContent = photo.caption;
-        photoViewer.showModal();
-        document.getElementById("photo-viewer-close").focus();
-      }
-
-      function closePhotoViewer() {
-        photoViewer.close();
+        photoSwipeOpen = true;
+        photoLightbox.loadAndOpen(
+          activePhoto,
+          photos.map((photo) => ({
+            src: photo.src,
+            width: photo.width,
+            height: photo.height,
+            alt: photo.alt,
+          })),
+        );
       }
 
       function restartCarouselTimer() {
         window.clearInterval(carouselTimer);
         carouselTimer = window.setInterval(() => {
-          if (!document.hidden && !photoViewer.open) carouselSwiper.slideNext();
+          if (!document.hidden && !photoSwipeOpen) carouselSwiper.slideNext();
         }, 3000);
       }
 
@@ -3924,6 +4956,10 @@
             enabled: true,
             onlyInViewport: true,
           },
+          mousewheel: {
+            enabled: true,
+            forceToAxis: true,
+          },
           a11y: {
             enabled: true,
             prevSlideMessage: currentLanguage === "en" ? "Previous slide" : "Ảnh trước",
@@ -3932,8 +4968,8 @@
           coverflowEffect: {
             rotate: 42,
             stretch: 0,
-            depth: 220,
-            modifier: 1.2,
+            depth: 120,
+            modifier: 0.9,
             slideShadows: false,
           },
           breakpoints: {
@@ -3944,6 +4980,7 @@
           on: {
             slideChange(swiper) {
               updatePhotoDetails(swiper.realIndex);
+              if (carouselTimer) restartCarouselTimer();
             },
           },
         });
@@ -3959,36 +4996,99 @@
         carouselSwiper.slideNext();
         restartCarouselTimer();
       });
-      document.getElementById("photo-viewer-close").addEventListener("click", closePhotoViewer);
-      document.getElementById("photo-viewer-previous").addEventListener("click", () => showPhoto(activePhoto - 1));
-      document.getElementById("photo-viewer-next").addEventListener("click", () => showPhoto(activePhoto + 1));
-      let photoSwipeStart;
-      photoViewerImage.addEventListener("pointerdown", (event) => {
-        if (event.pointerType === "mouse" || !event.isPrimary) return;
-        photoSwipeStart = {
-          x: event.clientX,
-          y: event.clientY,
-          pointerId: event.pointerId,
-        };
+      const isFinePointer = window.matchMedia("(pointer: fine)").matches;
+      const photoLightbox = new PhotoSwipeLightbox({
+        pswpModule: PhotoSwipe,
+        // Dùng fade trên cảm ứng/iOS Safari để tránh GPU spike khi mở & đóng ảnh
+        showHideAnimationType: isFinePointer ? "zoom" : "fade",
+        closeOnVerticalDrag: true,
+        wheelToZoom: true,
+        padding: { top: 20, bottom: 20, left: 20, right: 20 },
       });
-      photoViewerImage.addEventListener("pointerup", (event) => {
-        if (!photoSwipeStart || event.pointerId !== photoSwipeStart.pointerId) return;
-        const deltaX = event.clientX - photoSwipeStart.x;
-        const deltaY = event.clientY - photoSwipeStart.y;
-        photoSwipeStart = undefined;
-        if (Math.abs(deltaX) < 48 || Math.abs(deltaX) < Math.abs(deltaY) * 1.2) return;
-        showPhoto(activePhoto + (deltaX < 0 ? 1 : -1));
+
+      photoLightbox.on("change", () => {
+        if (!photoLightbox.pswp) return;
+        updatePhotoDetails(photoLightbox.pswp.currIndex);
+        showPhoto(photoLightbox.pswp.currIndex);
       });
-      photoViewerImage.addEventListener("pointercancel", () => {
-        photoSwipeStart = undefined;
+
+      photoLightbox.on("openingAnimationStart", () => {
+        photoSwipeOpen = true;
+        setZoomPaused(true);
       });
-      photoViewer.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") closePhotoViewer();
+
+      photoLightbox.on("close", () => {
+        photoSwipeOpen = false;
+        scheduleZoomResume(150);
       });
-      photoViewer.addEventListener("click", (event) => {
-        if (event.target === photoViewer) closePhotoViewer();
-      });
-      photoViewer.addEventListener("close", restartCarouselTimer);
+
+      photoLightbox.init();
+
+      // Patch v2: tạm dừng tim rơi, carousel timer & ẩn iframe bản đồ khi pinch-zoom
+      const heartsLayer = document.getElementById("invitation-falling-hearts");
+      let zoomPauseTimer = 0;
+
+      function setZoomPaused(paused) {
+        if (heartsLayer) {
+          heartsLayer.classList.toggle("is-zoom-paused", paused);
+        }
+        document.body.classList.toggle("is-zoom-paused", paused);
+
+        if (paused) {
+          window.clearInterval(carouselTimer);
+        } else if (!document.hidden && !photoSwipeOpen && carouselSwiper) {
+          restartCarouselTimer();
+        }
+      }
+
+      function scheduleZoomResume(delay = 260) {
+        window.clearTimeout(zoomPauseTimer);
+        zoomPauseTimer = window.setTimeout(() => {
+          const currentScale = window.visualViewport ? window.visualViewport.scale || 1 : 1;
+          if (!photoSwipeOpen && currentScale <= 1.02) {
+            setZoomPaused(false);
+          }
+        }, delay);
+      }
+
+      document.addEventListener(
+        "touchstart",
+        (event) => {
+          if (event.touches && event.touches.length >= 2) {
+            setZoomPaused(true);
+            window.clearTimeout(zoomPauseTimer);
+          }
+        },
+        { passive: true },
+      );
+
+      document.addEventListener(
+        "touchend",
+        (event) => {
+          if (!event.touches || event.touches.length < 2) {
+            scheduleZoomResume(300);
+          }
+        },
+        { passive: true },
+      );
+
+      if (window.visualViewport) {
+        let lastScale = window.visualViewport.scale || 1;
+        window.visualViewport.addEventListener(
+          "resize",
+          () => {
+            const currentScale = window.visualViewport.scale || 1;
+            if (Math.abs(currentScale - lastScale) > 0.03 || currentScale > 1.02) {
+              setZoomPaused(true);
+              scheduleZoomResume(350);
+            } else if (!photoSwipeOpen) {
+              setZoomPaused(false);
+            }
+            lastScale = currentScale;
+          },
+          { passive: true },
+        );
+      }
 
       const fallingHearts = document.getElementById("falling-hearts");
       const heartColors = ["#a8323b", "#ece4d8", "#c9a24a", "#7a1f26"];
@@ -4014,11 +5114,36 @@
         fallingHearts.append(heart);
       }
 
+      const invitationFallingHearts = document.getElementById("invitation-falling-hearts");
+
+      for (let index = 0; index < 14; index += 1) {
+        const heart = document.createElement("span");
+        const duration = 18 + Math.random() * 8;
+        const sway = Math.random() * 60 - 30;
+        heart.className = "landing-heart";
+        heart.style.setProperty("--heart-left", `${Math.random() * 100}%`);
+        heart.style.setProperty("--heart-delay", `${-Math.random() * duration}s`);
+        heart.style.setProperty("--heart-duration", `${duration}s`);
+        heart.style.setProperty("--heart-size", `${12 + Math.random() * 12}px`);
+        heart.style.setProperty("--heart-sway", `${sway}px`);
+        heart.style.setProperty("--heart-color", heartColors[Math.floor(Math.random() * heartColors.length)]);
+        const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        icon.setAttribute("viewBox", "0 0 24 24");
+        icon.setAttribute("fill", "currentColor");
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z");
+        icon.append(path);
+        heart.append(icon);
+        invitationFallingHearts.append(heart);
+      }
+
       const landingScreen = document.getElementById("landing-screen");
       const invitation = document.getElementById("invitation");
       const backgroundMusic = document.getElementById("background-music");
+      const musicControls = document.getElementById("music-controls");
       const musicToggle = document.getElementById("music-toggle");
       const musicStatus = document.getElementById("music-status");
+      const musicVolume = document.getElementById("music-volume");
       const languageToggle = document.getElementById("language-toggle");
 
       function updateMusicControl(isPlaying) {
@@ -4029,7 +5154,18 @@
           : (isPlaying ? "Tắt nhạc nền" : "Bật nhạc nền");
         musicToggle.setAttribute("aria-label", label);
         musicToggle.title = label;
+
+        musicVolume.setAttribute("aria-label", currentLanguage === "en" ? "Background music volume" : "Âm lượng nhạc nền");
       }
+
+      function setMusicVolume(value) {
+        const volume = Math.min(100, Math.max(0, Number(value)));
+        backgroundMusic.volume = volume / 100;
+        musicVolume.value = String(volume);
+        musicVolume.style.setProperty("--music-volume-progress", `${volume}%`);
+      }
+
+      setMusicVolume(100);
 
       languageToggle.addEventListener("click", () => {
         setLanguage(currentLanguage === "vi" ? "en" : "vi");
@@ -4064,7 +5200,50 @@
       }
 
       musicToggle.addEventListener("click", () => {
+        const willOpenVolume = !musicControls.classList.contains("is-volume-open");
+        musicControls.classList.toggle("is-volume-open", willOpenVolume);
+        musicToggle.setAttribute("aria-expanded", String(willOpenVolume));
         void setBackgroundMusicEnabled(backgroundMusic.paused);
+      });
+      musicControls.addEventListener("pointerleave", (event) => {
+        if (event.pointerType === "mouse") {
+          musicControls.classList.remove("is-volume-open");
+          musicToggle.setAttribute("aria-expanded", "false");
+        }
+      });
+      musicVolume.addEventListener("input", () => setMusicVolume(musicVolume.value));
+      musicVolume.addEventListener("change", () => setMusicVolume(musicVolume.value));
+      document.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse" || !musicControls.classList.contains("is-volume-open")) return;
+        const bounds = musicControls.getBoundingClientRect();
+        const isOutside = event.clientX < bounds.left ||
+          event.clientX > bounds.right ||
+          event.clientY < bounds.top ||
+          event.clientY > bounds.bottom;
+        if (isOutside) {
+          musicControls.classList.remove("is-volume-open");
+          musicToggle.setAttribute("aria-expanded", "false");
+        }
+      });
+      document.addEventListener("pointerup", (event) => {
+        if (event.pointerType !== "mouse") return;
+        window.setTimeout(() => {
+          const bounds = musicControls.getBoundingClientRect();
+          const isOutside = event.clientX < bounds.left ||
+            event.clientX > bounds.right ||
+            event.clientY < bounds.top ||
+            event.clientY > bounds.bottom;
+          if (isOutside) {
+            musicControls.classList.remove("is-volume-open");
+            musicToggle.setAttribute("aria-expanded", "false");
+          }
+        }, 0);
+      });
+      document.addEventListener("pointerdown", (event) => {
+        if (!musicControls.contains(event.target)) {
+          musicControls.classList.remove("is-volume-open");
+          musicToggle.setAttribute("aria-expanded", "false");
+        }
       });
       backgroundMusic.addEventListener("play", () => updateMusicControl(true));
       backgroundMusic.addEventListener("pause", () => updateMusicControl(false));
@@ -4139,18 +5318,21 @@
           fallingHearts.querySelectorAll(".landing-heart-burst").forEach((heart) => heart.remove());
           landingScreen.querySelectorAll(".landing-flower-echo").forEach((flower) => flower.remove());
           invitation.hidden = false;
+          document.body.classList.add("invitation-open");
+          document.getElementById("invitation-falling-hearts").hidden = false;
           invitation.classList.add("is-visible");
           initializeCarousel();
           window.scrollTo({ top: 0, behavior: "instant" });
+          updateScrollCueVisibility();
         }, transitionDuration);
       });
 
-      document.getElementById("open-invitation").addEventListener("click", () => {
-        playCoverActionEffect(document.getElementById("open-invitation"));
-        document.getElementById("reception").scrollIntoView({ behavior: "auto", block: "start" });
-      });
-      document.querySelector(".cover-album-link").addEventListener("click", (event) => {
-        playCoverActionEffect(event.currentTarget);
+      invitation.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element)) return;
+        const control = event.target.closest(
+          "button, .text-link, .cover-album-link, .gift-qr-download"
+        );
+        if (control && !control.disabled) playCoverActionEffect(control);
       });
 
       const rsvpDialog = document.getElementById("rsvp-dialog");
@@ -4177,6 +5359,55 @@
         updateRsvpGuestCount();
         rsvpDialog.showModal();
       });
+      document.getElementById("cover-wishes").addEventListener("click", (event) => {
+        event.preventDefault();
+        const nameInput = document.getElementById("guestbook-name");
+        const entry = document.getElementById("guestbook-entry");
+        entry.scrollIntoView({ behavior: "instant", block: "start" });
+        nameInput.focus({ preventScroll: true });
+      });
+      document.querySelectorAll(".scroll-cue").forEach((cue) => {
+        cue.addEventListener("click", (event) => {
+          event.preventDefault();
+          if (cue.classList.contains("scroll-cue-up")) {
+            document.getElementById("cover").scrollIntoView({ behavior: "smooth", block: "start" });
+            return;
+          }
+
+          const sections = [...document.querySelectorAll(".invitation > .paper-section")];
+          const currentPosition = window.scrollY + window.innerHeight * 0.35;
+          const nextSection = sections.find((section) => section.offsetTop > currentPosition);
+          (nextSection || sections[sections.length - 1]).scrollIntoView({ behavior: "smooth", block: "start" });
+          window.setTimeout(updateScrollCueVisibility, 350);
+          window.setTimeout(updateScrollCueVisibility, 900);
+        });
+      });
+      window.addEventListener("scroll", () => {
+        document.body.classList.toggle("scrolled-away-from-cover", window.scrollY > 80);
+        const shareSection = document.querySelector(".closing");
+        const atPageEnd = shareSection
+          ? shareSection.getBoundingClientRect().top <= window.innerHeight * 0.75
+          : window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8;
+        document.body.classList.toggle("at-page-end", atPageEnd);
+      }, { passive: true });
+      window.addEventListener("scrollend", () => {
+        const shareSection = document.querySelector(".closing");
+        const atPageEnd = shareSection
+          ? shareSection.getBoundingClientRect().top <= window.innerHeight * 0.75
+          : window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8;
+        document.body.classList.toggle("at-page-end", atPageEnd);
+      });
+      const updateScrollCueVisibility = () => {
+        document.body.classList.toggle("scrolled-away-from-cover", window.scrollY > 80);
+        const shareSection = document.querySelector(".closing");
+        const atPageEnd = shareSection
+          ? shareSection.getBoundingClientRect().top <= window.innerHeight * 0.75
+          : window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8;
+        document.body.classList.toggle("at-page-end", atPageEnd);
+      };
+      updateScrollCueVisibility();
+      window.addEventListener("resize", updateScrollCueVisibility);
+      window.addEventListener("load", updateScrollCueVisibility);
       document.getElementById("rsvp-cancel").addEventListener("click", () => {
         rsvpDialog.close();
       });
@@ -4229,7 +5460,6 @@
       const guestbookForm = document.getElementById("guestbook-form");
       const guestbookList = document.getElementById("wishes");
       const guestbookStatus = document.getElementById("guestbook-status");
-      const guestbookOwnerToggle = document.getElementById("guestbook-owner-toggle");
       let guestbookAdminToken = "";
       let guestbookCallbackSequence = 0;
 
@@ -4370,41 +5600,7 @@
         });
       }
 
-      guestbookOwnerToggle.addEventListener("click", async () => {
-        if (guestbookAdminToken) {
-          guestbookAdminToken = "";
-          guestbookOwnerToggle.textContent = guestbookText("Quản lý sổ lưu bút", "Manage guestbook");
-          renderGuestbookWishes([]);
-          showGuestbookStatus("Đã thoát chế độ quản lý.", "Owner mode signed out.");
-          return;
-        }
-        const token = window.prompt(guestbookText(
-          "Nhập mã PIN quản trị:",
-          "Enter the guestbook admin PIN:",
-        ));
-        if (!token) return;
-        if (!/^\d{6}$/.test(token)) {
-          showGuestbookStatus("Mã PIN cần có đúng 6 chữ số.", "The PIN must contain exactly 6 digits.");
-          return;
-        }
-        guestbookOwnerToggle.disabled = true;
-        showGuestbookStatus("Đang xác thực...", "Verifying...");
-        try {
-          await requestGuestbookAction("guestbook-auth", { adminToken: token });
-          guestbookAdminToken = token;
-          guestbookOwnerToggle.textContent = guestbookText("Thoát chế độ quản lý", "Exit owner mode");
-          await loadGuestbookWishes();
-          showGuestbookStatus("Đã bật chế độ quản lý.", "Owner mode enabled.");
-        } catch (error) {
-          showGuestbookStatus("Khóa quản trị không hợp lệ hoặc không kết nối được.", "Invalid admin key or connection failed.");
-        } finally {
-          guestbookOwnerToggle.disabled = false;
-        }
-      });
       document.getElementById("language-toggle").addEventListener("click", () => {
-        guestbookOwnerToggle.textContent = guestbookAdminToken
-          ? guestbookText("Thoát chế độ quản lý", "Exit owner mode")
-          : guestbookText("Quản lý sổ lưu bút", "Manage guestbook");
         loadGuestbookWishes().catch(() => {
           showGuestbookStatus("Chưa tải được lời chúc. Vui lòng tải lại trang.", "Could not load wishes. Please reload the page.");
         });
@@ -4439,8 +5635,11 @@
         giftDialog.showModal();
         document.getElementById("gift-dialog-close").focus();
       }
-      document.getElementById("gift-envelope-trigger").addEventListener("click", openGiftDialog);
-      document.getElementById("gift-button").addEventListener("click", openGiftDialog);
+      const giftEnvelopeTrigger = document.getElementById("gift-envelope-trigger");
+      giftEnvelopeTrigger.addEventListener("contextmenu", (event) => {
+        event.preventDefault();
+      });
+      giftEnvelopeTrigger.addEventListener("click", openGiftDialog);
       document.getElementById("gift-dialog-close").addEventListener("click", () => {
         giftDialog.close();
       });
@@ -4452,6 +5651,42 @@
       });
       giftDialog.addEventListener("click", (event) => {
         if (event.target === giftDialog) giftDialog.close();
+      });
+
+      const shareToggle = document.getElementById("share-toggle");
+      const shareStatus = document.getElementById("share-status");
+      const shareUrl = "https://anhthu2301.github.io";
+
+      shareToggle.addEventListener("click", async () => {
+        if (typeof navigator.share === "function") {
+          try {
+            await navigator.share({
+              title: "Thiệp cưới Tuấn Anh & Hồng Thư",
+              text: "Mời bạn xem thiệp cưới của Tuấn Anh & Hồng Thư",
+              url: shareUrl,
+            });
+            return;
+          } catch (error) {
+            if (error.name === "AbortError") return;
+          }
+        }
+
+        shareStatus.textContent = "";
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+        } catch (error) {
+          const temporaryInput = document.createElement("textarea");
+          temporaryInput.value = shareUrl;
+          temporaryInput.style.position = "fixed";
+          temporaryInput.style.opacity = "0";
+          document.body.append(temporaryInput);
+          temporaryInput.select();
+          document.execCommand("copy");
+          temporaryInput.remove();
+        }
+        shareStatus.textContent = currentLanguage === "en"
+          ? "Invitation link copied."
+          : "Đã sao chép liên kết thiệp.";
       });
     </script>
   </body>
